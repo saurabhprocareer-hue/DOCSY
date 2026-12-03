@@ -1,4 +1,14 @@
 # AI workflow note
+I'm submitting a take-home assignment for an AI-Native Full Stack Developer role at Ajaia. The app (a collaborative document editor called "Docsy") was built with heavy help from an AI coding assistant. The current AI_WORKFLOW.md was written by that assistant and describes its process, not mine. I need to rewrite it so it honestly reflects MY workflow.
+
+The assignment asks the note to cover:
+1. Which AI tools I used
+2. Where AI materially sped up my work
+3. What AI-generated output I changed or rejected
+4. How I verified correctness, UX quality, and implementation reliability
+The reviewers are evaluating practical AI usage and judgment, not volume of AI usage.
+
+Here is the current note for reference (facts about the codebase are accurate; the "I" voice is not mine):
 
 ## Tools
 - **Claude** (agentic coding assistant with a shell) — scaffolding, drafting modules and tests, running tests, driving a headless browser for UI checks.
