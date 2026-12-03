@@ -1,0 +1,13 @@
+{
+  "name": "docsy",
+  "version": "1.0.0",
+  "description": "Lightweight collaborative document editor (Ajaia assignment)",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "test": "node --no-warnings --test test/*.test.js"
+  },
+  "license": "MIT"
+}

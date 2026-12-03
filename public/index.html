@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docsy</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<section id="login" class="login hidden">
+  <div class="login-card">
+    <h1>Docsy</h1>
+    <p class="muted">Lightweight shared documents. Pick a demo account (mocked auth).</p>
+    <div id="user-buttons" class="user-buttons"></div>
+  </div>
+</section>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">Docsy</div>
+    <div class="me"><span id="me-name"></span> <button id="logout" class="link">Switch user</button></div>
+    <button id="new-doc" class="primary">+ New document</button>
+    <label class="upload">
+      <input id="file-input" type="file" accept=".txt,.md,.markdown,.docx">
+      Upload file
+      <small>.txt, .md, .docx — max 5 MB. Creates a new document.</small>
+    </label>
+    <h3>My documents</h3>
+    <ul id="owned-list" class="doc-list"></ul>
+    <h3>Shared with me</h3>
+    <ul id="shared-list" class="doc-list"></ul>
+  </aside>
+
+  <main class="main">
+    <div id="empty" class="empty">Select a document or create a new one.</div>
+    <div id="editor-wrap" class="hidden">
+      <header class="doc-header">
+        <input id="title" class="title" maxlength="200" aria-label="Document title">
+        <span id="role-badge" class="badge"></span>
+        <span id="save-status" class="muted"></span>
+        <div class="spacer"></div>
+        <button id="history-btn">History</button>
+        <a id="export-btn" class="button">Export .md</a>
+        <button id="share-btn">Share</button>
+        <button id="delete-btn" class="danger">Delete</button>
+      </header>
+      <div id="toolbar" class="toolbar">
+        <select id="block" aria-label="Text style">
+          <option value="p">Normal text</option><option value="h1">Heading 1</option>
+          <option value="h2">Heading 2</option><option value="h3">Heading 3</option>
+        </select>
+        <button data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+        <button data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+        <button data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+        <button data-cmd="insertUnorderedList" title="Bulleted list">• List</button>
+        <button data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+        <button data-cmd="undo" title="Undo">↶</button>
+        <button data-cmd="redo" title="Redo">↷</button>
+      </div>
+      <div id="readonly-note" class="note hidden">You have view-only access to this document.</div>
+      <article id="editor" class="page" contenteditable="true" spellcheck="true"></article>
+    </div>
+  </main>
+</div>
+
+<dialog id="share-dialog">
+  <form method="dialog" class="dialog">
+    <h2>Share document</h2>
+    <p class="muted">Owner: <span id="share-owner"></span></p>
+    <ul id="share-list" class="share-list"></ul>
+    <div id="share-form" class="row">
+      <select id="share-user"></select>
+      <select id="share-role"><option value="editor">Can edit</option><option value="viewer">Can view</option></select>
+      <button id="share-add" type="button" class="primary">Share</button>
+    </div>
+    <p id="share-error" class="error"></p>
+    <div class="row end"><button value="close">Done</button></div>
+  </form>
+</dialog>
+
+<dialog id="history-dialog">
+  <form method="dialog" class="dialog">
+    <h2>Version history</h2>
+    <p class="muted">Snapshots are taken at most every 2 minutes while editing.</p>
+    <ul id="history-list" class="share-list"></ul>
+    <div class="row end"><button value="close">Close</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>
